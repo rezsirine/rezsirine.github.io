@@ -37,15 +37,15 @@ export const projects: Project[] = [
   {
     slug: "sympnet-cdss", index: "02", category: "Healthcare · Multi-Agent Systems", title: "Sympnet-CDSS",
     org: "TEK-UP University", period: "January — May 2026",
-    description: "A telemedicine and clinical decision-support platform built on a microservices architecture with a multi-agent AI copilot.",
+    description: "A web and mobile telemedicine and clinical decision-support platform built on a microservices architecture with a multi-agent AI copilot.",
     features: ["Microservices telemedicine platform using .NET 8 and Blazor, with role-based JWT authentication.", "Real-time SignalR notifications and Whisper voice transcription; prescription checks use medical literature retrieved from PubMed.", "Clinical appointment dashboard and multi-agent diagnostic copilot using FastAPI, Llama 3, and pgvector RAG."],
-    tags: ["ASP.NET Core", "Blazor", "Python", "FastAPI", "Llama 3", "RAG", "pgvector"], disciplines: ["Full-Stack", "AI", "Data"], github: "https://github.com/orgs/Sympnet-CDSS/repositories", icon: "heart",
+    tags: ["Web", "Mobile", "ASP.NET Core", "Blazor", "Python", "FastAPI", "Llama 3", "RAG", "pgvector"], disciplines: ["Full-Stack", "Mobile", "AI", "Data"], github: "https://github.com/orgs/Sympnet-CDSS/repositories", icon: "heart",
   },
   {
     slug: "erp-rh", index: "03", category: "HR · ERP & Generative AI", title: "ERP_RH",
     org: "TEK-UP University", period: "September — December 2025",
     description: "A full-stack HR ERP featuring access control, HR analytics, and AI-assisted job offer content generation.",
-    features: ["Role-based access control with JWT and OAuth2 authentication.", "AI-powered job offer prediction using the OpenAI API and LinkedIn post publishing.", "KPI dashboard, JUnit/Mockito and Cypress tests, SonarQube analysis, and Docker/GitLab CI/CD pipeline with Trivy."],
+    features: ["Role-based access control with JWT and OAuth2 authentication.", "AI-powered job offer generation using the OpenAI API and automated LinkedIn publishing.", "KPI dashboard, automated testing and security scanning, with Docker/GitLab CI/CD deployment."],
     tags: ["Spring Boot", "Angular", "MongoDB", "OpenAI API", "Docker", "GitLab CI/CD"], disciplines: ["Full-Stack", "AI", "Data"], github: "https://github.com/rezsirine/ERP_RH", icon: "users",
   },
 ];
@@ -64,6 +64,7 @@ export const skillGroups: SkillGroup[] = [
     { name: "HTML5", iconPath: "html5/html5-original.svg", level: "Comfortable" },
     { name: "CSS3", iconPath: "css3/css3-original.svg", level: "Comfortable" },
     { name: "Bootstrap", iconPath: "bootstrap/bootstrap-original.svg", level: "Applied" },
+    { name: "React Native", iconPath: "react/react-original.svg", level: "Learning" },
     { name: "Flutter", iconPath: "flutter/flutter-original.svg", level: "Learning" },
   ] },
   { title: "Backend", items: [
@@ -127,16 +128,16 @@ export const experienceProjects: Project[] = [
   {
     slug: "hr-trainer", index: "02", category: "Full-Stack Internship · EdTech", title: "HR Training",
     org: "3LM Solutions", period: "July — August 2026",
-    description: "An AI-enhanced e-learning platform that helps learners during live lessons and automates repetitive course preparation for instructors.",
+    description: "A full-stack learning management system with a virtual tutor, searchable course documents, and automated learning material generation.",
     features: ["Integrated Whisper speech recognition into an AI chatbot so learners can speak with a virtual tutor.", "Built RAG over PDF course materials and automated quiz and syllabus generation with LLaMA 3 via Groq JSON mode.", "Delivered a full-stack LMS with NextAuth RBAC, Docker, CI/CD, and an administration dashboard."],
-    tags: ["Next.js", "Express", "PostgreSQL", "Prisma", "Groq", "LLaMA 3", "Whisper", "WebRTC", "Docker"], disciplines: ["Full-Stack", "AI", "Data"], github: "https://github.com/orgs/HR-Trainer/repositories", icon: "brain",
+    tags: ["Next.js", "Node.js", "PostgreSQL", "Prisma", "NextAuth", "Groq", "LLaMA 3", "Whisper", "Docker", "CI/CD"], disciplines: ["Full-Stack", "AI", "Data"], github: "https://github.com/orgs/HR-Trainer/repositories", icon: "brain",
   },
   {
     slug: "e-learning-app", index: "03", category: "Full-Stack Internship · E-Learning", title: "E-Learning App",
     org: "UDG Group", period: "June — August 2025",
-    description: "A learning platform for students, instructors, and administrators, combining course delivery, live classes, assessments, and real-time updates.",
-    features: ["Developed a full-stack learning application with React, Redux, and Node.js, using role-based JWT authentication.", "Integrated real-time notifications with Socket.IO and media management with Cloudinary.", "Created an administration dashboard for managing users and courses, improving application usability."],
-    tags: ["React", "Redux Toolkit", "Node.js", "Express", "MongoDB", "Socket.IO", "Jitsi Meet", "WebRTC", "Cloudinary"], disciplines: ["Full-Stack", "Data"], github: "https://github.com/E-learningApplication/E-learning", icon: "users",
+    description: "A full-stack learning application with role-based access, real-time notifications, media management, and an administration dashboard.",
+    features: ["Developed a full-stack learning application with React, Redux, and Node.js, using role-based JWT authentication.", "Integrated real-time notifications with Socket.IO and media management with Cloudinary.", "Created an administration dashboard for managing users and courses."],
+    tags: ["React", "Redux", "Node.js", "JWT", "Socket.IO", "Cloudinary"], disciplines: ["Full-Stack", "Data"], github: "https://github.com/E-learningApplication/E-learning", icon: "users",
   },
   {
     slug: "security360", index: "04", category: "Software Development Internship · Enterprise", title: "Security360 Application",

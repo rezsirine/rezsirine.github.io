@@ -12,17 +12,17 @@ let portfolioViewRequest: Promise<number | null> | null = null;
 
 function fetchPortfolioViewCount() {
   if (portfolioViewRequest) return portfolioViewRequest;
-  const storageKey = "sirine-portfolio-view-counted-v1";
-  let counted = false;
+  const storageKey = "sirine-portfolio-visit-recorded-v2";
+  let counted = true;
   try {
     counted = localStorage.getItem(storageKey) === "1";
   } catch {
-    // Continue with a normal page view if browser storage is unavailable.
+    // Read the count without recording a repeat visit when storage is unavailable.
   }
 
-  const url = new URL("https://counterapi.com/api/rezsirine.github.io/view/portfolio-visits");
-  if (counted) url.searchParams.set("readOnly", "true");
-  portfolioViewRequest = fetch(url, { cache: "no-store" })
+  const action = counted ? "get" : "hit";
+  const endpoint = `https://abacus.jasoncameron.dev/${action}/rezsirine.github.io/portfolio-visitors`;
+  portfolioViewRequest = fetch(endpoint, { cache: "no-store" })
     .then((response) => {
       if (!response.ok) throw new Error("Counter service unavailable");
       return response.json() as Promise<{ value?: number }>;
@@ -30,11 +30,7 @@ function fetchPortfolioViewCount() {
     .then((result) => {
       if (typeof result.value !== "number") return null;
       if (!counted) {
-        try {
-          localStorage.setItem(storageKey, "1");
-        } catch {
-          // The displayed total still works when storage is disabled.
-        }
+        try { localStorage.setItem(storageKey, "1"); } catch { /* Storage may be unavailable. */ }
       }
       return result.value;
     })
