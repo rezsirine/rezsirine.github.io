@@ -35,10 +35,10 @@ export const projects: Project[] = [
     tags: ["React", "Django REST", "scikit-learn", "YOLO", "Docker Compose", "Terraform", "Ansible", "Kubernetes", "Grafana"], disciplines: ["Full-Stack", "AI", "Data"], outcome: "F1 0.81 ± 0.08 in cross-validation · 0.69 on held-out data", github: "https://github.com/orgs/smartfactory-twin/repositories", icon: "brain",
   },
   {
-    slug: "sympnet-cdss", index: "02", category: "Healthcare · Multi-Agent Systems", title: "Sympnet-CDSS",
+    slug: "sympnet-cdss", index: "02", category: "Healthcare · Web & Mobile · AI", title: "Sympnet-CDSS",
     org: "TEK-UP University", period: "January — May 2026",
     description: "A web and mobile telemedicine and clinical decision-support platform built on a microservices architecture with a multi-agent AI copilot.",
-    features: ["Microservices telemedicine platform using .NET 8 and Blazor, with role-based JWT authentication.", "Real-time SignalR notifications and Whisper voice transcription; prescription checks use medical literature retrieved from PubMed.", "Clinical appointment dashboard and multi-agent diagnostic copilot using FastAPI, Llama 3, and pgvector RAG."],
+    features: ["Web and mobile telemedicine applications for patients and doctors, connected to a .NET 8 microservices backend.", "Blazor clinical dashboard, real-time SignalR notifications and Whisper voice transcription.", "Multi-agent diagnostic copilot using FastAPI, Llama 3, and pgvector RAG, with prescription checks grounded in PubMed literature."],
     tags: ["Web", "Mobile", "ASP.NET Core", "Blazor", "Python", "FastAPI", "Llama 3", "RAG", "pgvector"], disciplines: ["Full-Stack", "Mobile", "AI", "Data"], github: "https://github.com/orgs/Sympnet-CDSS/repositories", icon: "heart",
   },
   {

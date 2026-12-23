@@ -37,7 +37,7 @@ export const projectDetails: Record<string, ProjectDetailContent> = {
     tags: ["Web", "Mobile", "Telemedicine", "Clinical decision support", "Multi-agent AI", "RAG", "Voice"],
     challenge: "A useful clinical assistant must turn text or voice symptoms into structured hypotheses, explain its reasoning, and keep the clinician in control. SympNet separates those responsibilities across services and presents the results in a doctor-facing workflow.",
     architecture: [
-      { title: "Patient and doctor workflows", items: ["Web and mobile access to telemedicine workflows", "Patient symptom reporting and medical-history access", "Doctor and appointment management through the clinical dashboard", "Prescription and consultation workflows"] },
+      { title: "Web & mobile applications", items: ["Mobile access to patient telemedicine workflows", "Web clinical dashboard for doctors and appointments", "Patient symptom reporting and medical-history access", "Prescription and consultation workflows"] },
       { title: "Clinical web services", items: ["ASP.NET Core 8 API and Blazor dashboard", "JWT roles for doctors and patients", "SignalR real-time notifications and consultation workflows"] },
       { title: "AI diagnostic service", items: ["FastAPI pipeline with symptom, hypothesis, validator, XAI, and confidence agents", "Llama 3 via Groq and Whisper voice transcription", "PubMed-informed RAG with PostgreSQL and pgvector"] },
       { title: "Safety and data", items: ["Prescription checks against medical literature retrieved from PubMed", "Multi-agent diagnostic copilot for clinical decision support", "AI positioned as support for clinical teams"] },
