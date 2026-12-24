@@ -17,11 +17,6 @@ export const projectGalleries: Record<string, GalleryImage[]> = {
     { file: "sympnet-web.webp", caption: "Web platform overview" },
     { file: "sympnet-blog.webp", caption: "Web health resources" },
   ],
-  scribe: [
-    { file: "scribe-1.webp", caption: "Causal influence graph" },
-    { file: "scribe-2.webp", caption: "Counterfactual influence" },
-    { file: "scribe-3.webp", caption: "Multi-agent interaction graph" },
-  ],
 };
 
 export function galleryImageUrl(file: string) {

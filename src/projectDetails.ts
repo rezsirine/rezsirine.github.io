@@ -6,6 +6,7 @@ export type ProjectDetailContent = {
   codeStats?: { language: string; lines: string }[];
   challenge?: string;
   architecture?: { title: string; items: string[] }[];
+  architectureFlow?: string[];
   decisions?: { title: string; description: string }[];
   features?: string[];
 };
@@ -65,14 +66,16 @@ export const projectDetails: Record<string, ProjectDetailContent> = {
     ],
   },
   scribe: {
+    architectureFlow: ["Timestamped JSON trace", "Multi-agent execution", "Sequential counterfactual simulation", "Dynamic causal knowledge graph", "Evaluation against baselines"],
     objective: "Explain how interactions between language-model agents influence a collective answer, beyond a plain text summary of the final output.",
     impact: "The framework uses counterfactual simulations and dynamic causal influence graphs to make agent-to-agent effects more inspectable, and is benchmarked on medical decision-support and negotiation tasks.",
     tags: ["Research", "Causal inference", "Explainable AI", "Multi-agent LLMs", "Counterfactuals"],
     challenge: "In a multi-agent conversation, it is difficult to tell which contributions changed the outcome and what would have happened if an agent had acted differently. SCRIBE models those interactions and tests alternative trajectories.",
     architecture: [
-      { title: "Agent execution", items: ["Multi-agent runs with recorded messages and execution traces", "Groq API and Llama 3 model stack", "Python implementation"] },
-      { title: "Causal analysis", items: ["Dynamic causal influence graphs between agents", "Counterfactual self-simulations to compare alternative actions", "Causal attribution of contributions to collective decisions"] },
-      { title: "Evaluation", items: ["Medical decision-support scenarios", "Negotiation tasks", "Comparison with text-based explainability baselines"] },
+      { title: "C1 · White-box cognitive execution", items: ["Ingest a timestamped JSON ground-truth trace containing agent, event and data fields.", "Run seller, buyer and mediator agents through thought and action steps, recording their messages and interactions.", "Use Python, Groq Llama 3.3 70B, LangChain and NetworkX to connect execution, explanation and evaluation."] },
+      { title: "C2 · Sequential counterfactual explanation", items: ["Reconstruct the observed path from the context before a decision.", "Roll back to a decision point and simulate alternative actions with the LLM.", "Compare real and counterfactual paths over successive steps to explain how a changed action affects the outcome."] },
+      { title: "C3 · Dynamic causal knowledge graph", items: ["Transform natural-language causal explanations into a graph for each session.", "Represent agents as nodes and causal influences as directed edges weighted by impact.", "Use counterfactual variance and causal metrics to identify influential agents and inspect their contributions."] },
+      { title: "Evaluation", items: ["Evaluate on clinical decision-support scenarios and negotiation tasks.", "Compare causal completeness against text-based explanation baselines."] },
     ],
     decisions: [
       { title: "Trace influence over time", description: "Dynamic graphs preserve how influence changes during a conversation rather than assigning one static score to each agent." },

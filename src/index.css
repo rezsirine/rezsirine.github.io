@@ -551,6 +551,9 @@ footer p, .back-top { color: var(--quiet); font-size: 9px; }
   .project-card, .architecture-grid article, .profile-card { transform: none !important; transition: none !important; }
 }
 /* Project showcases */
+.architecture-flow { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1rem 0 1.5rem; padding: 0; list-style: none; }
+.architecture-flow li { display: flex; align-items: center; gap: .55rem; font-size: .85rem; }
+.architecture-flow li:not(:last-child)::after { content: "→"; opacity: .65; }
 .showcase-list { display: grid; gap: 2rem; margin-top: 2rem; }
 .showcase-item { display: grid; grid-template-columns: minmax(240px, .85fr) minmax(0, 1.4fr); gap: 2rem; align-items: center; padding: 2rem; border: 1px solid rgba(130, 150, 180, .25); border-radius: 22px; background: rgba(130, 150, 180, .045); }
 .showcase-copy h3 { font-size: clamp(1.6rem, 3vw, 2.7rem); font-weight: 700; letter-spacing: -.045em; margin: .65rem 0; }

@@ -214,6 +214,9 @@ function ProjectDetail({ project, status, onSubmit, isExperience = false }: { pr
             <span className="eyebrow"><span>//</span> Architecture</span>
             <p>Project structure, key components, and the technologies behind each layer.</p>
           </div>
+          {details.architectureFlow && <ol className="architecture-flow" aria-label="Architecture processing flow">
+            {details.architectureFlow.map((step) => <li key={step}>{step}</li>)}
+          </ol>}
           <div className="architecture-grid">{details.architecture.map((layer, index) => <article key={layer.title}><span className="architecture-index">0{index + 1}</span><h3>{layer.title}</h3><ul>{layer.items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div>
         </section>
       )}
