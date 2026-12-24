@@ -5,6 +5,7 @@ export const projectGalleries: Record<string, GalleryImage[]> = {
     { file: "security360-signup.webp", caption: "COFICAB · Sign-up interface" },
   ],
   "hr-trainer": [
+    { file: "hr-training-dashboard.webp", caption: "HR Training · Learner dashboard" },
     { file: "hr-training-login.webp", caption: "HR Training · Login interface" },
   ],
   "smartfactory-twin": [
