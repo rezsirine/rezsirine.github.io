@@ -1,6 +1,12 @@
 type GalleryImage = { file: string; caption: string };
 
 export const projectGalleries: Record<string, GalleryImage[]> = {
+  security360: [
+    { file: "security360-signup.webp", caption: "COFICAB · Sign-up interface" },
+  ],
+  "hr-trainer": [
+    { file: "hr-training-login.webp", caption: "HR Training · Login interface" },
+  ],
   "smartfactory-twin": [
     { file: "smartfactory-dashboard.webp", caption: "Industrial dashboard" },
     { file: "smartfactory-sensors.webp", caption: "Sensor management" },

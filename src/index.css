@@ -560,6 +560,10 @@ footer p, .back-top { color: var(--quiet); font-size: 9px; }
 .showcase-images figure { margin: 0; min-width: 0; overflow: hidden; border-radius: 12px; border: 1px solid rgba(130,150,180,.25); }
 .showcase-images img { width: 100%; height: 160px; object-fit: contain; background: rgba(130,150,180,.1); }
 .showcase-images figcaption { padding: .6rem; font-size: .75rem; }
+.showcase-images figure:only-child { grid-column: 1 / -1; }
+.showcase-images figure:only-child img { height: auto; max-height: 280px; }
+.case-gallery-grid figure:only-child { grid-column: 1 / -1; }
+.case-gallery-grid figure:only-child img { height: auto; max-height: 520px; }
 .showcase-placeholder { min-height: 130px; display: flex; align-items: center; justify-content: center; gap: 1rem; opacity: .65; border-radius: 14px; background: rgba(130,150,180,.08); }
 @media (max-width: 850px) { .showcase-item { grid-template-columns: 1fr; padding: 1.25rem; gap: 1rem; } }
 @media (max-width: 500px) { .showcase-images img { height: 105px; } .showcase-images figcaption { font-size: .65rem; } }
