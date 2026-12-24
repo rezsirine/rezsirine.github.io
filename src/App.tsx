@@ -164,6 +164,19 @@ function ProjectDetail({ project, status, onSubmit, isExperience = false }: { pr
         )}
       </header>
 
+          {project.slug === "scribe" && <div className="scribe-architecture">
+            <div className="scribe-flow-header"><span className="eyebrow"><span>//</span> Interactive architecture</span><strong>Execution → Explanation → Evaluation</strong></div>
+            <div className="scribe-flow-input"><small>INPUT</small><strong>Timestamped JSON trace</strong><span>Agent · Event · Data · Time</span></div>
+            <div className="scribe-flow-nodes">{[
+              ["C1", "White-box execution", "Seller · Buyer · Mediator", "Thought → Action → Message"],
+              ["C2", "Counterfactual simulation", "Rollback to decision point", "Observed path ↔ Alternative path"],
+              ["C3", "Causal knowledge graph", "Agents as nodes", "Weighted causal influence"],
+              ["EV", "Evaluation", "CDSS · Negotiation", "Compare with text baselines"],
+            ].map(([code, title, line, output], index) => <div className="scribe-node" key={code} style={{ animationDelay: `${index * .3}s` }}>
+              <span>{code}</span><h3>{title}</h3><p>{line}</p><small>{output}</small>
+            </div>)}</div>
+            <figure className="scribe-graph"><img src={galleryImageUrl("scribe-3.webp")} alt="SCRIBE dynamic causal influence graph connecting seller, buyer, mediator, expert and observer agents" loading="lazy" /><figcaption>Multi-agent causal influence graph · SCRIBE research output</figcaption></figure>
+          </div>}
       {(project.github || project.demo) && <div className="case-resource-links">
         {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer"><Icon name="github" /> Source code <Icon name="external" size={14} /></a>}
         {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer"><Icon name="external" /> Live demo</a>}
@@ -214,19 +227,6 @@ function ProjectDetail({ project, status, onSubmit, isExperience = false }: { pr
             <span className="eyebrow"><span>//</span> Architecture</span>
             <p>Project structure, key components, and the technologies behind each layer.</p>
           </div>
-          {project.slug === "scribe" && <div className="scribe-architecture">
-            <div className="scribe-flow-header"><span className="eyebrow"><span>//</span> Interactive architecture</span><strong>Execution → Explanation → Evaluation</strong></div>
-            <div className="scribe-flow-input"><small>INPUT</small><strong>Timestamped JSON trace</strong><span>Agent · Event · Data · Time</span></div>
-            <div className="scribe-flow-nodes">{[
-              ["C1", "White-box execution", "Seller · Buyer · Mediator", "Thought → Action → Message"],
-              ["C2", "Counterfactual simulation", "Rollback to decision point", "Observed path ↔ Alternative path"],
-              ["C3", "Causal knowledge graph", "Agents as nodes", "Weighted causal influence"],
-              ["EV", "Evaluation", "CDSS · Negotiation", "Compare with text baselines"],
-            ].map(([code, title, line, output], index) => <div className="scribe-node" key={code} style={{ animationDelay: `${index * .3}s` }}>
-              <span>{code}</span><h3>{title}</h3><p>{line}</p><small>{output}</small>
-            </div>)}</div>
-            <figure className="scribe-graph"><img src={galleryImageUrl("scribe-3.webp")} alt="SCRIBE dynamic causal influence graph connecting seller, buyer, mediator, expert and observer agents" loading="lazy" /><figcaption>Multi-agent causal influence graph · SCRIBE research output</figcaption></figure>
-          </div>}
           {details.architectureFlow && project.slug !== "scribe" && <ol className="architecture-flow" aria-label="Architecture processing flow">
             {details.architectureFlow.map((step) => <li key={step}>{step}</li>)}
           </ol>}
