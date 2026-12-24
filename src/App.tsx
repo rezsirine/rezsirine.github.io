@@ -1,6 +1,7 @@
 import { FormEvent, PointerEvent as ReactPointerEvent, ReactNode, useEffect, useState } from "react";
 import { profile, projects, experienceProjects, skillGroups, education, languages, certifications, strengths, type Project } from "./data";
 import { projectDetails } from "./projectDetails";
+import { projectGalleries, galleryImageUrl } from "./projectGalleries";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
 
@@ -168,7 +169,14 @@ function ProjectDetail({ project, status, onSubmit, isExperience = false }: { pr
         {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer"><Icon name="external" /> Live demo</a>}
       </div>}
 
-      {project.visual && <figure className="case-project-figure">
+      {projectGalleries[project.slug] && <section className="case-gallery" aria-label={`${project.title} gallery`}>
+        <span className="eyebrow"><span>//</span> Project gallery</span>
+        <div className="case-gallery-grid">{projectGalleries[project.slug].map((image) => <figure key={image.file}>
+          <img src={galleryImageUrl(image.file)} alt={`${project.title} · ${image.caption}`} loading="lazy" />
+          <figcaption>{image.caption}</figcaption>
+        </figure>)}</div>
+      </section>}
+      {!projectGalleries[project.slug] && project.visual && <figure className="case-project-figure">
         <img src={project.visual.src} alt={project.visual.alt} loading="lazy" decoding="async" />
         <figcaption>{project.visual.label} · from the public project repository</figcaption>
       </figure>}
@@ -254,7 +262,10 @@ function ProjectCard({ project, experience = false }: { project: Project; experi
     <article className="project-card" onPointerMove={moveCard} onPointerLeave={resetCard}>
       <div className="project-image project-visual">
         <div className="visual-grid" />
-        {project.visual ? <>
+        {projectGalleries[project.slug] ? <>
+          <img className="project-preview-image" src={galleryImageUrl(projectGalleries[project.slug][0].file)} alt={`${project.title} · ${projectGalleries[project.slug][0].caption}`} loading="lazy" decoding="async" />
+          <span className="project-preview-label">Project gallery</span>
+        </> : project.visual ? <>
           <img className="project-preview-image" src={project.visual.src} alt={project.visual.alt} loading="lazy" decoding="async" />
           <span className="project-preview-label">{project.visual.label}</span>
         </> : <span className="visual-icon"><Icon name={project.icon} size={54} /></span>}
@@ -277,6 +288,24 @@ function ProjectCard({ project, experience = false }: { project: Project; experi
       </div>
     </article>
   );
+}
+
+function ProjectShowcases() {
+  return <div className="showcase-list">{[...projects, ...experienceProjects].map((project) => {
+    const gallery = projectGalleries[project.slug];
+    return <article className="showcase-item" key={project.slug}>
+      <div className="showcase-copy">
+        <span className="eyebrow"><span>//</span> {project.category}</span>
+        <h3>{project.title}</h3><p>{project.description}</p>
+        <div className="tags">{project.tags.slice(0, 5).map((tag) => <span key={tag}>{tag}</span>)}</div>
+        <a className="text-link" href={`#project/${project.slug}`}>Explore project <Icon name="arrow" /></a>
+      </div>
+      {gallery ? <div className="showcase-images">{gallery.map((image) => <figure key={image.file}>
+        <img src={galleryImageUrl(image.file)} alt={`${project.title} · ${image.caption}`} loading="lazy" />
+        <figcaption>{image.caption}</figcaption>
+      </figure>)}</div> : <div className="showcase-placeholder"><Icon name={project.icon} size={42} /><span>Project details</span></div>}
+    </article>;
+  })}</div>;
 }
 
 const projectFilters = ["Full-Stack", "AI", "Mobile", "Data"] as const;
@@ -634,8 +663,8 @@ export default function App() {
         </section>
 
         <section id="projets" className="section projects-section">
-          <SectionTitle eyebrow="Academic Projects" title="Selected academic work." text="Projects built in an academic setting across healthcare, HR, and predictive maintenance." />
-          <ProjectGrid items={projects} />
+          <SectionTitle eyebrow="Projects" title="Selected projects." text="Explore my web, mobile and AI work through project walkthroughs." />
+          <ProjectShowcases />
         </section>
 
         {experienceMode === "list" && <ExperienceTimeline />}

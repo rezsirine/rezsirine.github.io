@@ -550,3 +550,25 @@ footer p, .back-top { color: var(--quiet); font-size: 9px; }
 @media (prefers-reduced-motion: reduce) {
   .project-card, .architecture-grid article, .profile-card { transform: none !important; transition: none !important; }
 }
+/* Project showcases */
+.showcase-list { display: grid; gap: 2rem; margin-top: 2rem; }
+.showcase-item { display: grid; grid-template-columns: minmax(240px, .85fr) minmax(0, 1.4fr); gap: 2rem; align-items: center; padding: 2rem; border: 1px solid rgba(130, 150, 180, .25); border-radius: 22px; background: rgba(130, 150, 180, .045); }
+.showcase-copy h3 { font-size: clamp(1.6rem, 3vw, 2.7rem); font-weight: 700; letter-spacing: -.045em; margin: .65rem 0; }
+.showcase-copy p { line-height: 1.65; opacity: .85; margin-bottom: 1rem; }
+.showcase-copy .text-link { margin-top: 1.25rem; }
+.showcase-images { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+.showcase-images figure { margin: 0; min-width: 0; overflow: hidden; border-radius: 12px; border: 1px solid rgba(130,150,180,.25); }
+.showcase-images img { width: 100%; height: 160px; object-fit: contain; background: rgba(130,150,180,.1); }
+.showcase-images figcaption { padding: .6rem; font-size: .75rem; }
+.showcase-placeholder { min-height: 130px; display: flex; align-items: center; justify-content: center; gap: 1rem; opacity: .65; border-radius: 14px; background: rgba(130,150,180,.08); }
+@media (max-width: 850px) { .showcase-item { grid-template-columns: 1fr; padding: 1.25rem; gap: 1rem; } }
+@media (max-width: 500px) { .showcase-images img { height: 105px; } .showcase-images figcaption { font-size: .65rem; } }
+.case-gallery { margin: 2.5rem 0; }
+.case-gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.case-gallery-grid figure { margin: 0; border: 1px solid var(--border, #344155); border-radius: 16px; overflow: hidden; background: rgba(125, 145, 170, .08); }
+.case-gallery-grid img { display: block; width: 100%; height: 240px; object-fit: contain; background: rgba(125, 145, 170, .1); }
+.case-gallery-grid figcaption { padding: .85rem 1rem; font-size: .85rem; }
+@media (max-width: 700px) {
+  .case-gallery-grid { grid-template-columns: 1fr; }
+  .case-gallery-grid img { height: 260px; }
+}
