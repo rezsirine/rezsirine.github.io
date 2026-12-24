@@ -551,6 +551,28 @@ footer p, .back-top { color: var(--quiet); font-size: 9px; }
   .project-card, .architecture-grid article, .profile-card { transform: none !important; transition: none !important; }
 }
 /* Project showcases */
+.scribe-architecture { margin: 1.5rem 0 2rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid rgba(110, 148, 190, .3); border-radius: 24px; background: radial-gradient(ellipse at 15% 0%, rgba(58, 130, 246, .14), transparent 55%), rgba(112, 140, 175, .04); }
+.scribe-flow-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: 1.5rem; }
+.scribe-flow-header strong { font-size: .85rem; opacity: .75; }
+.scribe-flow-input { display: grid; gap: .2rem; width: fit-content; margin: 0 auto 2rem; padding: .8rem 1.5rem; border: 1px solid #619cf0; border-radius: 14px; text-align: center; background: rgba(66, 133, 235, .1); position: relative; }
+.scribe-flow-input::after { content: ''; position: absolute; top: 100%; left: 50%; height: 2rem; width: 2px; background: #619cf0; }
+.scribe-flow-input small, .scribe-node > span { color: #559af5; font-weight: 700; letter-spacing: .12em; font-size: .7rem; }
+.scribe-flow-input span, .scribe-node p, .scribe-node small { font-size: .8rem; opacity: .8; }
+.scribe-flow-nodes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; position: relative; }
+.scribe-node { position: relative; padding: 1rem; border: 1px solid rgba(98, 152, 235, .4); border-radius: 16px; background: rgba(95, 139, 210, .08); animation: scribe-arrive .65s both; }
+.scribe-node:nth-child(2) { border-color: #48a99c; }
+.scribe-node:nth-child(3) { border-color: #c9934c; }
+.scribe-node h3 { font-size: 1rem; font-weight: 700; margin: .45rem 0; }
+.scribe-node small { display: block; margin-top: .75rem; font-family: monospace; }
+.scribe-node:not(:last-child)::after { content: '→'; position: absolute; right: -.95rem; top: 45%; color: #559af5; animation: scribe-pulse 2s infinite; }
+.scribe-graph { margin: 1.5rem 0 0; padding: 1rem; border: 1px solid rgba(110, 148, 190, .25); border-radius: 16px; }
+.scribe-graph img { display: block; width: 100%; max-height: 380px; object-fit: contain; border-radius: 8px; }
+.scribe-graph figcaption { font-size: .8rem; margin-top: .7rem; text-align: center; opacity: .75; }
+@keyframes scribe-arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scribe-pulse { 50% { opacity: .4; } }
+@media (max-width: 850px) { .scribe-flow-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .scribe-node::after { display: none; } }
+@media (max-width: 480px) { .scribe-flow-nodes { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .scribe-node, .scribe-node::after { animation: none !important; } }
 .architecture-flow { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1rem 0 1.5rem; padding: 0; list-style: none; }
 .architecture-flow li { display: flex; align-items: center; gap: .55rem; font-size: .85rem; }
 .architecture-flow li:not(:last-child)::after { content: "→"; opacity: .65; }
