@@ -4,6 +4,7 @@ export const projectGalleries: Record<string, GalleryImage[]> = {
   "e-learning-app": [
     { file: "elearning-login.webp", caption: "E-learning · Login interface" },
     { file: "elearning-home.webp", caption: "E-learning · CodingLab home page" },
+    { file: "elearning-courses.webp", caption: "E-learning · Course catalogue" },
   ],
   security360: [
     { file: "security360-signup.webp", caption: "COFICAB · Sign-up interface" },
