@@ -276,9 +276,12 @@ function ProjectCard({ project, experience = false }: { project: Project; experi
 
   return (
     <article className="project-card" onPointerMove={moveCard} onPointerLeave={resetCard}>
-      <div className="project-image project-visual">
+      <div className={`project-image project-visual ${project.slug === "scribe" ? "scribe-cover" : ""}`}>
         <div className="visual-grid" />
-        {projectGalleries[project.slug] ? <>
+        {project.slug === "scribe" ? <>
+          <img className="project-preview-image" src={galleryImageUrl("scribe-graph.webp")} alt="SCRIBE causal influence graph between agents" loading="lazy" decoding="async" />
+          <span className="project-preview-label">Causal influence graph</span>
+        </> : projectGalleries[project.slug] ? <>
           <img className="project-preview-image" src={galleryImageUrl(projectGalleries[project.slug][0].file)} alt={`${project.title} · ${projectGalleries[project.slug][0].caption}`} loading="lazy" decoding="async" />
           <span className="project-preview-label">Project gallery</span>
         </> : project.visual ? <>

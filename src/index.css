@@ -254,6 +254,7 @@ button { color: inherit; }
 .project-outcome span { color: var(--quiet); font: 600 8px ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
 .project-outcome strong { color: var(--text); font-size: 10px; line-height: 1.55; }
 .project-preview-image { position: relative; z-index: 1; width: 100%; height: 100%; padding: 13px; object-fit: contain; background: #f8f8fa; }
+.scribe-cover .project-preview-image { width: 88%; height: auto; max-height: 76%; padding: 0; border-radius: 12px; box-shadow: 0 14px 38px #0004; }
 .project-preview-label { position: absolute; z-index: 2; top: 12px; left: 12px; padding: 6px 9px; border: 1px solid var(--line-strong); border-radius: 99px; background: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--text); font-size: 8px; }
 .project-disciplines { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
 .project-disciplines span { padding: 5px 8px; border: 1px solid color-mix(in srgb, var(--accent) 23%, var(--line)); border-radius: 99px; color: var(--accent); font-size: 8px; font-weight: 650; }
