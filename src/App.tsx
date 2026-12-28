@@ -2,6 +2,7 @@ import { FormEvent, PointerEvent as ReactPointerEvent, ReactNode, useEffect, use
 import { profile, projects, experienceProjects, skillGroups, education, languages, certifications, strengths, type Project } from "./data";
 import { projectDetails } from "./projectDetails";
 import { projectGalleries, galleryImageUrl } from "./projectGalleries";
+import { scribeCover } from "./scribeCover";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
 
@@ -279,7 +280,7 @@ function ProjectCard({ project, experience = false }: { project: Project; experi
       <div className={`project-image project-visual ${project.slug === "scribe" ? "scribe-cover" : ""}`}>
         <div className="visual-grid" />
         {project.slug === "scribe" ? <>
-          <img className="project-preview-image" src={galleryImageUrl("scribe-graph.webp")} alt="SCRIBE causal influence graph between agents" loading="lazy" decoding="async" />
+          <img className="project-preview-image" src={scribeCover} alt="SCRIBE causal influence graph between agents" loading="eager" decoding="async" />
           <span className="project-preview-label">Causal influence graph</span>
         </> : projectGalleries[project.slug] ? <>
           <img className="project-preview-image" src={galleryImageUrl(projectGalleries[project.slug][0].file)} alt={`${project.title} · ${projectGalleries[project.slug][0].caption}`} loading="lazy" decoding="async" />
@@ -389,7 +390,6 @@ export default function App() {
   const [theme, setTheme] = useState<"dark" | "light">(() => (localStorage.getItem("sirine-theme") as "dark" | "light") || "dark");
   const [viewCount, setViewCount] = useState<number | null>(null);
   const [formStatus, setFormStatus] = useState<FormStatus>("idle");
-  const [experienceMode, setExperienceMode] = useState<"cards" | "list">("cards");
   const [activeSection, setActiveSection] = useState("accueil");
   const [activeProjectSlug, setActiveProjectSlug] = useState<string | null>(() => readProjectSlug(window.location.hash));
   const activeProject = [...projects, ...experienceProjects].find((project) => project.slug === activeProjectSlug);
@@ -432,7 +432,7 @@ export default function App() {
     if (!activeProjectSlug && anchorId) {
       requestAnimationFrame(() => document.getElementById(anchorId)?.scrollIntoView({ behavior: "smooth" }));
     }
-  }, [activeProjectSlug, experienceMode]);
+  }, [activeProjectSlug]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -495,7 +495,7 @@ export default function App() {
     }, { rootMargin: "-20% 0px -68% 0px", threshold: 0 });
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [activeProjectSlug, experienceMode]);
+  }, [activeProjectSlug]);
 
   async function submitForm(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -648,17 +648,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section experience-view-selector" aria-label="Choose how to view professional experience">
-          <div>
-            <span className="eyebrow"><span>//</span> Professional Experience</span>
-            <h2>Explore my experience.</h2>
-          </div>
-          <div className="experience-view-options" role="group" aria-label="Experience display mode">
-            <button type="button" className={experienceMode === "cards" ? "active" : ""} aria-pressed={experienceMode === "cards"} onClick={() => setExperienceMode("cards")}>Cards · details</button>
-            <button type="button" className={experienceMode === "list" ? "active" : ""} aria-pressed={experienceMode === "list"} onClick={() => setExperienceMode("list")}>List · after projects</button>
-          </div>
-        </section>
-        {experienceMode === "cards" && <ExperienceCards />}
+        <ExperienceCards />
 
         <section id="competences" className="section skills-section">
           <SectionTitle eyebrow="Skills" title="My toolkit." text="Technologies I use across projects and team environments." />
@@ -683,10 +673,8 @@ export default function App() {
 
         <section id="projets" className="section projects-section">
           <SectionTitle eyebrow="Projects" title="Selected projects." text="Explore my web, mobile and AI work through project walkthroughs." />
-          <ProjectShowcases />
+          <ProjectGrid items={projects} />
         </section>
-
-        {experienceMode === "list" && <ExperienceTimeline />}
 
         <section id="education" className="section journey-section education-section">
           <SectionTitle eyebrow="Education" title="Education &amp; credentials." />
