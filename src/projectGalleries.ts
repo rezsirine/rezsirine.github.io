@@ -1,9 +1,11 @@
-type GalleryImage = { file: string; caption: string };
+type GalleryImage = { file: string; caption: string; description?: string };
 
 export const projectGalleries: Record<string, GalleryImage[]> = {
   "e-learning-app": [
-    { file: "elearning-home.webp", caption: "R Education · Home page" },
-    { file: "elearning-login.webp", caption: "R Education · Login interface" },
+    { file: "elearning-home.webp", caption: "R Education · Home page", description: "The landing page introduces the platform and provides access to learning levels, instructors and account pages." },
+    { file: "elearning-login.webp", caption: "R Education · Login interface", description: "The login form lets learners and instructors enter their account details." },
+    { file: "elearning-student-dashboard.webp", caption: "R Education · Student dashboard (demo)", description: "A preview of the student dashboard using fictional data. It displays purchased courses, available points and a shortcut to continue learning." },
+    { file: "elearning-architecture.svg", caption: "R Education · Architecture diagram", description: "The diagram illustrates how React and Redux interact with the Node.js API, MongoDB, real-time notifications and media storage." },
   ],
   security360: [
     { file: "security360-signup.webp", caption: "COFICAB · Sign-up interface" },

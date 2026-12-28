@@ -182,11 +182,11 @@ function ProjectDetail({ project, status, onSubmit, isExperience = false }: { pr
         {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer"><Icon name="external" /> Live demo</a>}
       </div>}
 
-      {projectGalleries[project.slug] && <section className="case-gallery" aria-label={`${project.title} gallery`}>
+      {projectGalleries[project.slug] && <section className={`case-gallery ${project.slug === "e-learning-app" ? "learning-gallery" : ""}`} aria-label={`${project.title} gallery`}>
         <span className="eyebrow"><span>//</span> Project gallery</span>
         <div className="case-gallery-grid">{projectGalleries[project.slug].map((image) => <figure key={image.file}>
           <img src={galleryImageUrl(image.file)} alt={`${project.title} · ${image.caption}`} loading="lazy" />
-          <figcaption>{image.caption}</figcaption>
+          <figcaption>{image.caption}{image.description && <p>{image.description}</p>}</figcaption>
         </figure>)}</div>
       </section>}
       {!projectGalleries[project.slug] && project.visual && <figure className="case-project-figure">
