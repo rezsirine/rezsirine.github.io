@@ -3,6 +3,7 @@ import { profile, projects, experienceProjects, skillGroups, education, language
 import { projectDetails } from "./projectDetails";
 import { projectGalleries, galleryImageUrl } from "./projectGalleries";
 import { scribeCover } from "./scribeCover";
+import LearningArchitecture from "./LearningArchitecture";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
 
@@ -178,6 +179,7 @@ function ProjectDetail({ project, status, onSubmit, isExperience = false }: { pr
             </div>)}</div>
             <figure className="scribe-graph"><img src={galleryImageUrl("scribe-3.webp")} alt="SCRIBE dynamic causal influence graph connecting seller, buyer, mediator, expert and observer agents" loading="lazy" /><figcaption>Multi-agent causal influence graph · SCRIBE research output</figcaption></figure>
           </div>}
+      {project.slug === "e-learning-app" && <LearningArchitecture />}
       {(project.github || project.demo) && <div className="case-resource-links">
         {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer"><Icon name="github" /> Source code <Icon name="external" size={14} /></a>}
         {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer"><Icon name="external" /> Live demo</a>}
