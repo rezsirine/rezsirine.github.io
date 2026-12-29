@@ -567,27 +567,12 @@ footer p, .back-top { color: var(--quiet); font-size: 9px; }
 .scribe-node small { display: block; margin-top: .75rem; font-family: monospace; }
 .scribe-node:not(:last-child)::after { content: '→'; position: absolute; right: -.95rem; top: 45%; color: #559af5; animation: scribe-pulse 2s infinite; }
 .learning-node { text-align: left; color: var(--text); cursor: pointer; transition: background .2s, border-color .2s; }
-.learning-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, auto); gap: .85rem 1.8rem; }
-.learning-node-0 { grid-column: 1; grid-row: 1 / 3; }
-.learning-node-1 { grid-column: 2; grid-row: 1 / 3; }
-.learning-node-2 { grid-column: 3; grid-row: 1; }
-.learning-node-3 { grid-column: 3; grid-row: 2; }
-.learning-flow .learning-node::after { content: none; }
-.learning-flow .learning-node-0::after { content: '→'; right: -1.35rem; }
-.learning-flow .learning-node-1::after { content: '↗  ↘'; right: -1.8rem; width: 1.6rem; line-height: 1.5; }
 .learning-node:hover, .learning-node.selected { border-color: #559af5; background: rgba(85, 154, 245, .14); }
 .learning-node-title { display: block; margin: .45rem 0; font-size: 1rem; }
-.learning-node:nth-child(3)::after { content: none; }
 .learning-node-detail { margin-top: 1.2rem; padding: 1rem 1.25rem; border: 1px solid rgba(110, 148, 190, .3); border-radius: 14px; background: rgba(112, 140, 175, .06); }
 .learning-node-detail p, .learning-hint { font-size: .85rem; line-height: 1.6; opacity: .8; }
 .learning-node-detail p { margin-top: .45rem; }
 .learning-hint { margin-top: .75rem; }
-@media (max-width: 700px) {
-  .learning-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
-  .learning-flow .learning-node { grid-column: auto; grid-row: auto; }
-  .learning-flow .learning-node::after { content: none; }
-}
-@media (max-width: 480px) { .learning-flow { grid-template-columns: 1fr; } }
 .scribe-graph { margin: 1.5rem 0 0; padding: 1rem; border: 1px solid rgba(110, 148, 190, .25); border-radius: 16px; }
 .scribe-graph img { display: block; width: 100%; max-height: 380px; object-fit: contain; border-radius: 8px; }
 .scribe-graph figcaption { font-size: .8rem; margin-top: .7rem; text-align: center; opacity: .75; }

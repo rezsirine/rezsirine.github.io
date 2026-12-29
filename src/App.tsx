@@ -3,7 +3,8 @@ import { profile, projects, experienceProjects, skillGroups, education, language
 import { projectDetails } from "./projectDetails";
 import { projectGalleries, galleryImageUrl } from "./projectGalleries";
 import { scribeCover } from "./scribeCover";
-import LearningArchitecture from "./LearningArchitecture";
+import LearningArchitecture, { ApplicationArchitecture } from "./LearningArchitecture";
+import { applicationArchitectures } from "./applicationArchitectures";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
 
@@ -180,6 +181,9 @@ function ProjectDetail({ project, status, onSubmit, isExperience = false }: { pr
             <figure className="scribe-graph"><img src={galleryImageUrl("scribe-3.webp")} alt="SCRIBE dynamic causal influence graph connecting seller, buyer, mediator, expert and observer agents" loading="lazy" /><figcaption>Multi-agent causal influence graph · SCRIBE research output</figcaption></figure>
           </div>}
       {project.slug === "e-learning-app" && <LearningArchitecture />}
+      {applicationArchitectures[project.slug] && (
+        <ApplicationArchitecture key={project.slug} architecture={applicationArchitectures[project.slug]} />
+      )}
       {(project.github || project.demo) && <div className="case-resource-links">
         {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer"><Icon name="github" /> Source code <Icon name="external" size={14} /></a>}
         {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer"><Icon name="external" /> Live demo</a>}
@@ -224,7 +228,7 @@ function ProjectDetail({ project, status, onSubmit, isExperience = false }: { pr
 
       {details?.challenge && <section className="case-block case-challenge"><span className="eyebrow"><span>//</span> Problem</span><h2>What this project set out to solve.</h2><p>{details.challenge}</p></section>}
 
-      {details?.architecture && (
+      {details?.architecture && !applicationArchitectures[project.slug] && project.slug !== "e-learning-app" && (
         <section className="case-block">
           <div className="architecture-heading">
             <span className="eyebrow"><span>//</span> Architecture</span>
