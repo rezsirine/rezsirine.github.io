@@ -1,7 +1,9 @@
 import { FormEvent, PointerEvent as ReactPointerEvent, ReactNode, useEffect, useState } from "react";
 import { profile, projects, experienceProjects, skillGroups, education, languages, certifications, strengths, type Project } from "./data";
 import { projectDetails } from "./projectDetails";
-import { projectGalleries, galleryImageUrl } from "./projectGalleries";
+import { projectGalleries } from "./projectGalleries";
+import ProjectImage from "./ProjectImage";
+import ArchitecturePreview from "./ArchitecturePreview";
 import { scribeCover } from "./scribeCover";
 import LearningArchitecture, { ApplicationArchitecture } from "./LearningArchitecture";
 import { applicationArchitectures } from "./applicationArchitectures";
@@ -178,7 +180,7 @@ function ProjectDetail({ project, status, onSubmit, isExperience = false }: { pr
             ].map(([code, title, line, output], index) => <div className="scribe-node" key={code} style={{ animationDelay: `${index * .3}s` }}>
               <span>{code}</span><h3>{title}</h3><p>{line}</p><small>{output}</small>
             </div>)}</div>
-            <figure className="scribe-graph"><img src={galleryImageUrl("scribe-3.webp")} alt="SCRIBE dynamic causal influence graph connecting seller, buyer, mediator, expert and observer agents" loading="lazy" /><figcaption>Multi-agent causal influence graph · SCRIBE research output</figcaption></figure>
+            <figure className="scribe-graph"><ProjectImage file="scribe-3.webp" alt="SCRIBE dynamic causal influence graph connecting seller, buyer, mediator, expert and observer agents" /><figcaption>Multi-agent causal influence graph · SCRIBE research output</figcaption></figure>
           </div>}
       {project.slug === "e-learning-app" && <LearningArchitecture />}
       {applicationArchitectures[project.slug] && (
@@ -192,7 +194,7 @@ function ProjectDetail({ project, status, onSubmit, isExperience = false }: { pr
       {projectGalleries[project.slug] && <section className={`case-gallery ${project.slug === "e-learning-app" ? "learning-gallery" : ""}`} aria-label={`${project.title} gallery`}>
         <span className="eyebrow"><span>//</span> Project gallery</span>
         <div className="case-gallery-grid">{projectGalleries[project.slug].map((image) => <figure key={image.file}>
-          <img src={galleryImageUrl(image.file)} alt={`${project.title} · ${image.caption}`} loading="lazy" />
+          <ProjectImage file={image.file} alt={`${project.title} · ${image.caption}`} />
           <figcaption>{image.caption}{image.description && <p>{image.description}</p>}</figcaption>
         </figure>)}</div>
       </section>}
@@ -289,12 +291,14 @@ function ProjectCard({ project, experience = false }: { project: Project; experi
           <img className="project-preview-image" src={scribeCover} alt="SCRIBE causal influence graph between agents" loading="eager" decoding="async" />
           <span className="project-preview-label">Causal influence graph</span>
         </> : projectGalleries[project.slug] ? <>
-          <img className="project-preview-image" src={galleryImageUrl(projectGalleries[project.slug][0].file)} alt={`${project.title} · ${projectGalleries[project.slug][0].caption}`} loading="lazy" decoding="async" />
+          <ProjectImage className="project-preview-image" file={projectGalleries[project.slug][0].file} alt={`${project.title} · ${projectGalleries[project.slug][0].caption}`} />
           <span className="project-preview-label">Project gallery</span>
         </> : project.visual ? <>
           <img className="project-preview-image" src={project.visual.src} alt={project.visual.alt} loading="lazy" decoding="async" />
           <span className="project-preview-label">{project.visual.label}</span>
-        </> : <span className="visual-icon"><Icon name={project.icon} size={54} /></span>}
+        </> : applicationArchitectures[project.slug] ? (
+          <ArchitecturePreview architecture={applicationArchitectures[project.slug]} />
+        ) : <span className="visual-icon"><Icon name={project.icon} size={54} /></span>}
         <span className="project-number">{project.index}</span>
         <span className="project-period">{project.period}</span>
       </div>
@@ -327,7 +331,7 @@ function ProjectShowcases() {
         <a className="text-link" href={`#project/${project.slug}`}>Explore project <Icon name="arrow" /></a>
       </div>
       {gallery ? <div className="showcase-images">{gallery.map((image) => <figure key={image.file}>
-        <img src={galleryImageUrl(image.file)} alt={`${project.title} · ${image.caption}`} loading="lazy" />
+        <ProjectImage file={image.file} alt={`${project.title} · ${image.caption}`} />
         <figcaption>{image.caption}</figcaption>
       </figure>)}</div> : <div className="showcase-placeholder"><Icon name={project.icon} size={42} /><span>Project details</span></div>}
     </article>;

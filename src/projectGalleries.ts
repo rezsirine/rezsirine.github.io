@@ -25,6 +25,12 @@ export const projectGalleries: Record<string, GalleryImage[]> = {
   ],
 };
 
+const bundledImages = import.meta.glob<string>("./assets/projects/*.webp", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
 export function galleryImageUrl(file: string) {
-  return `${import.meta.env.BASE_URL}images/projects/${file}`;
+  return bundledImages[`./assets/projects/${file}`] ?? `${import.meta.env.BASE_URL}images/projects/${file}`;
 }

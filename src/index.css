@@ -225,6 +225,12 @@ button { color: inherit; }
 .project-card:nth-child(2) { transition-delay: .08s; }
 .project-card:nth-child(3) { transition-delay: .16s; }
 .project-image, .project-visual { position: relative; display: grid; min-height: 100%; overflow: hidden; place-items: center; background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 13%, var(--surface)), color-mix(in srgb, var(--blue) 7%, var(--surface)) 62%, var(--surface)); }
+.architecture-preview { position: relative; width: 88%; padding: 1rem; }
+.architecture-preview-label { color: var(--accent); font: 600 9px ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
+.architecture-preview-nodes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: .75rem; }
+.architecture-preview-nodes > div { display: grid; gap: .3rem; padding: .7rem; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); }
+.architecture-preview-nodes span, .architecture-preview-nodes small { color: var(--muted); font: 500 9px ui-monospace, monospace; }
+.architecture-preview-nodes strong { font-size: 11px; line-height: 1.3; }
 .visual-grid { position: absolute; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--text) 5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--text) 5%, transparent) 1px, transparent 1px); background-size: 31px 31px; mask-image: radial-gradient(ellipse, #000, transparent 75%); }
 .visual-icon { position: relative; display: grid; width: 106px; height: 106px; place-items: center; border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); border-radius: 28px; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent); box-shadow: 0 20px 50px color-mix(in srgb, var(--accent) 14%, transparent); animation: icon-drift 5.5s ease-in-out infinite; }
 .project-number, .project-period { position: absolute; z-index: 1; bottom: 17px; color: var(--muted); font: 500 9px ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
@@ -254,6 +260,8 @@ button { color: inherit; }
 .project-outcome span { color: var(--quiet); font: 600 8px ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
 .project-outcome strong { color: var(--text); font-size: 10px; line-height: 1.55; }
 .project-preview-image { position: relative; z-index: 1; width: 100%; height: 100%; padding: 13px; object-fit: contain; background: #f8f8fa; }
+.project-image-fallback { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; min-height: 180px; padding: 1rem; color: var(--muted); text-align: center; }
+.project-image-fallback button { padding: .4rem .7rem; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
 .scribe-cover .project-preview-image { width: 88%; height: auto; max-height: 76%; padding: 0; border-radius: 12px; box-shadow: 0 14px 38px #0004; }
 .project-preview-label { position: absolute; z-index: 2; top: 12px; left: 12px; padding: 6px 9px; border: 1px solid var(--line-strong); border-radius: 99px; background: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--text); font-size: 8px; }
 .project-disciplines { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
