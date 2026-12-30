@@ -291,7 +291,7 @@ function ProjectCard({ project, experience = false }: { project: Project; experi
           <img className="project-preview-image" src={scribeCover} alt="SCRIBE causal influence graph between agents" loading="eager" decoding="async" />
           <span className="project-preview-label">Causal influence graph</span>
         </> : projectGalleries[project.slug] ? <>
-          <ProjectImage className="project-preview-image" file={projectGalleries[project.slug][0].file} alt={`${project.title} · ${projectGalleries[project.slug][0].caption}`} />
+            <ProjectImage className="project-preview-image" file={project.slug === "sympnet-cdss" ? "sympnet-blog-cover.webp" : projectGalleries[project.slug][0].file} alt={`${project.title} · ${project.slug === "sympnet-cdss" ? "Web health resources" : projectGalleries[project.slug][0].caption}`} />
           <span className="project-preview-label">Project gallery</span>
         </> : project.visual ? <>
           <img className="project-preview-image" src={project.visual.src} alt={project.visual.alt} loading="lazy" decoding="async" />
