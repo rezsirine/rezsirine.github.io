@@ -637,3 +637,7 @@ footer p, .back-top { color: var(--quiet); font-size: 9px; }
   .topbar .theme-toggle small { display: none; }
   .topbar .brand { gap: 6px; }
 }
+.erp-view-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.erp-view-picker button { border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); padding: 6px 10px; font-size: 10px; cursor: pointer; }
+.erp-view-picker button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.erp-view-picker button:hover { color: var(--text); }

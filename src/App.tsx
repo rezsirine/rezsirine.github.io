@@ -141,6 +141,14 @@ function ContactForm({ status, onSubmit }: { status: FormStatus; onSubmit: (even
 function ProjectDetail({ project, status, onSubmit, isExperience = false }: { project: Project; status: FormStatus; onSubmit: (event: FormEvent<HTMLFormElement>) => void | Promise<void>; isExperience?: boolean }) {
   const [copied, setCopied] = useState(false);
   const details = projectDetails[project.slug];
+  const gallery = projectGalleries[project.slug];
+  const gallerySection = gallery && <section className={`case-gallery ${project.slug === "e-learning-app" ? "learning-gallery" : ""}`} aria-label={`${project.title} gallery`}>
+    <span className="eyebrow"><span>//</span> Project gallery</span>
+    <div className="case-gallery-grid">{gallery.map((image) => <figure key={image.file}>
+      <ProjectImage file={image.file} alt={`${project.title} · ${image.caption}`} />
+      <figcaption>{image.caption}{image.description && <p>{image.description}</p>}</figcaption>
+    </figure>)}</div>
+  </section>;
 
   async function copyProjectLink() {
     try {
@@ -170,6 +178,8 @@ function ProjectDetail({ project, status, onSubmit, isExperience = false }: { pr
         )}
       </header>
 
+      {project.slug === "erp-rh" && gallerySection}
+
           {project.slug === "scribe" && <div className="scribe-architecture">
             <div className="scribe-flow-header"><span className="eyebrow"><span>//</span> Interactive architecture</span><strong>Execution → Explanation → Evaluation</strong></div>
             <div className="scribe-flow-input"><small>INPUT</small><strong>Timestamped JSON trace</strong><span>Agent · Event · Data · Time</span></div>
@@ -192,13 +202,7 @@ function ProjectDetail({ project, status, onSubmit, isExperience = false }: { pr
         {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer"><Icon name="external" /> Live demo</a>}
       </div>}
 
-      {projectGalleries[project.slug] && <section className={`case-gallery ${project.slug === "e-learning-app" ? "learning-gallery" : ""}`} aria-label={`${project.title} gallery`}>
-        <span className="eyebrow"><span>//</span> Project gallery</span>
-        <div className="case-gallery-grid">{projectGalleries[project.slug].map((image) => <figure key={image.file}>
-          <ProjectImage file={image.file} alt={`${project.title} · ${image.caption}`} />
-          <figcaption>{image.caption}{image.description && <p>{image.description}</p>}</figcaption>
-        </figure>)}</div>
-      </section>}
+      {project.slug !== "erp-rh" && gallerySection}
       {!projectGalleries[project.slug] && project.visual && <figure className="case-project-figure">
         <img src={project.visual.src} alt={project.visual.alt} loading="lazy" decoding="async" />
         <figcaption>{project.visual.label} · from the public project repository</figcaption>
@@ -270,6 +274,8 @@ function ProjectDetail({ project, status, onSubmit, isExperience = false }: { pr
 }
 
 function ProjectCard({ project, experience = false }: { project: Project; experience?: boolean }) {
+  const [erpView, setErpView] = useState(1);
+  const erpGallery = project.slug === "erp-rh" ? projectGalleries["erp-rh"] : null;
   function moveCard(event: ReactPointerEvent<HTMLElement>) {
     if (event.pointerType !== "mouse") return;
     const bounds = event.currentTarget.getBoundingClientRect();
@@ -292,7 +298,7 @@ function ProjectCard({ project, experience = false }: { project: Project; experi
           <img className="project-preview-image" src={scribeCover} alt="SCRIBE causal influence graph between agents" loading="eager" decoding="async" />
           <span className="project-preview-label">Causal influence graph</span>
         </> : projectGalleries[project.slug] ? <>
-            <ProjectImage className="project-preview-image" file={project.slug === "sympnet-cdss" ? "sympnet-blog-cover.webp" : projectGalleries[project.slug][0].file} alt={`${project.title} · ${project.slug === "sympnet-cdss" ? "Web health resources" : projectGalleries[project.slug][0].caption}`} />
+            <ProjectImage key={erpGallery ? erpView : undefined} className="project-preview-image" file={erpGallery ? erpGallery[erpView].file : project.slug === "sympnet-cdss" ? "sympnet-blog-cover.webp" : projectGalleries[project.slug][0].file} alt={`${project.title} · ${erpGallery ? erpGallery[erpView].caption : project.slug === "sympnet-cdss" ? "Web health resources" : projectGalleries[project.slug][0].caption}`} />
           <span className="project-preview-label">Project gallery</span>
         </> : project.visual ? <>
           <img className="project-preview-image" src={project.visual.src} alt={project.visual.alt} loading="lazy" decoding="async" />
@@ -304,6 +310,9 @@ function ProjectCard({ project, experience = false }: { project: Project; experi
         <span className="project-period">{project.period}</span>
       </div>
       <div className="project-info">
+        {erpGallery && <div className="erp-view-picker" role="group" aria-label="Project gallery">
+          {erpGallery.map((image, index) => <button key={image.file} type="button" aria-pressed={erpView === index} onClick={() => setErpView(index)}>{image.caption}</button>)}
+        </div>}
         <span className="project-category">{project.category} · {project.org}</span>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
