@@ -209,4 +209,7 @@ ERP RH · Employee management (demo)|ERP RH · Gestion des employés (démo)
 ERP RH · Role management (demo)|ERP RH · Gestion des rôles (démo)
 The employee workspace displays records, status and available actions using fictional data.|L’espace employés affiche les dossiers, statuts et actions avec des données fictives.
 The role management workspace lists roles using fictional demonstration data.|L’espace de gestion affiche les rôles avec des données de démonstration fictives.
+
+ERP RH · Employee dashboard · Profile (demo)|ERP RH · Tableau de bord employé · Profil (démo)
+The employee profile view brings together personal information, employment details and training records using fictional data.|La vue profil réunit les informations personnelles, les détails professionnels et les formations avec des données fictives.
 `;
