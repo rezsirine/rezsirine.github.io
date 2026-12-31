@@ -178,7 +178,7 @@ function ProjectDetail({ project, status, onSubmit, isExperience = false }: { pr
         )}
       </header>
 
-      {project.slug === "erp-rh" && gallerySection}
+      {(project.slug === "erp-rh" || project.slug === "dar-plus") && gallerySection}
 
           {project.slug === "scribe" && <div className="scribe-architecture">
             <div className="scribe-flow-header"><span className="eyebrow"><span>//</span> Interactive architecture</span><strong>Execution → Explanation → Evaluation</strong></div>
@@ -202,7 +202,7 @@ function ProjectDetail({ project, status, onSubmit, isExperience = false }: { pr
         {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer"><Icon name="external" /> Live demo</a>}
       </div>}
 
-      {project.slug !== "erp-rh" && gallerySection}
+      {project.slug !== "erp-rh" && project.slug !== "dar-plus" && gallerySection}
       {!projectGalleries[project.slug] && project.visual && <figure className="case-project-figure">
         <img src={project.visual.src} alt={project.visual.alt} loading="lazy" decoding="async" />
         <figcaption>{project.visual.label} · from the public project repository</figcaption>
