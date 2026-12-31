@@ -11,6 +11,17 @@ export type ProjectDetailContent = {
   features?: string[];
 };
 export const projectDetails: Record<string, ProjectDetailContent> = {
+  "dar-plus": {
+    objective: "Build a service marketplace that connects clients and professionals while making booking requests and follow-up easier to manage.",
+    impact: "The university team project brings mobile service discovery, professional booking workflows and AI assistance into one Flutter application.",
+    tags: ["Mobile", "Flutter", "Firebase", "Multi-role", "Generative AI"],
+    challenge: "Client and professional workflows need to stay coordinated as a booking changes. My focus was the professional workspace and the communication, location and notification features around it.",
+    decisions: [
+      { title: "Separate client and professional workflows", description: "The team divided modules between the client experience and the professional workspace, with shared data models and services." },
+      { title: "Follow booking changes in real time", description: "Firestore streams connect request updates to the professional interface and the corresponding booking views." },
+      { title: "Keep the AI assistant grounded in available services", description: "The assistant uses professional and service information to make relevant recommendations within the shared platform." },
+    ],
+  },
   "smartfactory-twin": {
     objective: "Turn industrial IoT sensor streams and inspection data into an operational view that helps maintenance teams spot abnormal equipment behaviour and plan interventions early.",
     impact: "The anomaly detector achieved an F1 score of 0.81 ± 0.08 in cross-validation and 0.69 on held-out data. The project also includes automated tests for APIs, permissions, alerts, AI readiness, and inspection workflows.",

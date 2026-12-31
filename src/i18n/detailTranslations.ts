@@ -220,4 +220,39 @@ you@company.com|vous@entreprise.com
 focus:|spécialité :
 seeking:|recherche :
 stack:|technologies :
+
+University project · Mobile & AI|Projet universitaire · Mobile et IA
+A Flutter service marketplace connecting clients and professionals through service discovery, bookings and an AI-assisted experience.|Place de marché Flutter reliant clients et professionnels pour rechercher des services, réserver et utiliser une assistance IA.
+Developed the professional workspace and booking-request workflows in a shared Flutter and Firebase project.|Développement de l’espace professionnel et du traitement des demandes dans un projet partagé Flutter et Firebase.
+Worked on real-time conversations, location sharing and notifications for clients and professionals.|Travail sur les conversations en temps réel, le partage de localisation et les notifications.
+Integrated the mobile experience with Firestore data and contributed to testing and iterative delivery alongside the client-side modules.|Intégration des données Firestore dans l’application mobile et contribution aux tests et livraisons avec les modules client.
+Dar Plus · Mobile onboarding|Dar Plus · Accueil mobile
+An onboarding preview of the Dar Plus mobile application.|Aperçu de l’accueil de l’application mobile Dar Plus.
+Manage a service booking|Gérer une réservation de service
+Client · Professional|Client · Professionnel
+Flutter interface → Services → Firebase|Interface Flutter → Services → Firebase
+Mobile application|Application mobile
+Clients browse services and bookings. Professionals review requests and manage their workspace.|Les clients consultent les services et réservations. Les professionnels traitent les demandes et gèrent leur espace.
+The interface passes user actions to the application services.|L’interface transmet les actions aux services applicatifs.
+Professional workflows|Parcours professionnels
+Coordinates professional requests, booking status, conversations and location sharing.|Coordonne les demandes, statuts de réservation, conversations et partage de localisation.
+Changes are reflected in the relevant client and professional views.|Les changements apparaissent dans les vues client et professionnel concernées.
+Data and events|Données et événements
+Stores application records and supports updates and notification workflows.|Stocke les données applicatives et accompagne les mises à jour et notifications.
+Firestore streams deliver changes to the screens subscribed to the relevant records.|Les flux Firestore transmettent les changements aux écrans concernés.
+AI assistant|Assistant IA
+Supports conversational service discovery using available professional information.|Aide à rechercher des services par conversation à partir des informations professionnelles disponibles.
+The assistant uses application context to present relevant service suggestions.|L’assistant utilise le contexte de l’application pour proposer des services pertinents.
+Build a service marketplace that connects clients and professionals while making booking requests and follow-up easier to manage.|Créer une place de marché qui relie clients et professionnels et facilite le suivi des réservations.
+The university team project brings mobile service discovery, professional booking workflows and AI assistance into one Flutter application.|Ce projet universitaire réunit recherche de services, gestion des réservations professionnelles et assistance IA dans une application Flutter.
+Mobile|Mobile
+Multi-role|Multi-rôle
+Generative AI|IA générative
+Client and professional workflows need to stay coordinated as a booking changes. My focus was the professional workspace and the communication, location and notification features around it.|Les parcours client et professionnel doivent rester synchronisés lors des changements de réservation. Mon travail porte sur l’espace professionnel et les fonctions de communication, localisation et notification.
+Separate client and professional workflows|Séparer les parcours client et professionnel
+The team divided modules between the client experience and the professional workspace, with shared data models and services.|L’équipe a réparti les modules entre parcours client et espace professionnel avec des modèles et services partagés.
+Follow booking changes in real time|Suivre les réservations en temps réel
+Firestore streams connect request updates to the professional interface and the corresponding booking views.|Les flux Firestore relient les mises à jour des demandes aux interfaces concernées.
+Keep the AI assistant grounded in available services|Ancrer l’assistant IA dans les services disponibles
+The assistant uses professional and service information to make relevant recommendations within the shared platform.|L’assistant utilise les informations sur les professionnels et services pour proposer des recommandations pertinentes.
 `;

@@ -1,6 +1,9 @@
 type GalleryImage = { file: string; caption: string; description?: string };
 
 export const projectGalleries: Record<string, GalleryImage[]> = {
+  "dar-plus": [
+    { file: "darplus-mobile.webp", caption: "Dar Plus · Mobile onboarding", description: "An onboarding preview of the Dar Plus mobile application." },
+  ],
   "erp-rh": [
     { file: "erp-rh-login.webp", caption: "ERP RH · Login", description: "The login page provides access to the personal workspace." },
     { file: "erp-rh-employees.webp", caption: "ERP RH · Employee management (demo)", description: "The employee workspace displays records, status and available actions using fictional data." },

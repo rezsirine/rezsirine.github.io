@@ -35,14 +35,26 @@ export const projects: Project[] = [
     tags: ["React", "Django REST", "scikit-learn", "YOLO", "Docker Compose", "Terraform", "Ansible", "Kubernetes", "Grafana"], disciplines: ["Full-Stack", "AI", "Data"], outcome: "F1 0.81 ± 0.08 in cross-validation · 0.69 on held-out data", github: "https://github.com/orgs/smartfactory-twin/repositories", icon: "brain",
   },
   {
-    slug: "sympnet-cdss", index: "02", category: "Healthcare · Web & Mobile · AI", title: "Sympnet-CDSS",
+    slug: "dar-plus", index: "02", category: "University project · Mobile & AI", title: "Dar Plus",
+    org: "TEK-UP University", period: "September 2026 — Present",
+    description: "A Flutter service marketplace connecting clients and professionals through service discovery, bookings and an AI-assisted experience.",
+    features: [
+      "Developed the professional workspace and booking-request workflows in a shared Flutter and Firebase project.",
+      "Worked on real-time conversations, location sharing and notifications for clients and professionals.",
+      "Integrated the mobile experience with Firestore data and contributed to testing and iterative delivery alongside the client-side modules."
+    ],
+    tags: ["Flutter", "Dart", "Firebase", "Firestore", "Gemini", "Cloud Functions", "Provider"],
+    disciplines: ["Full-Stack", "Mobile", "AI", "Data"], icon: "users",
+  },
+  {
+    slug: "sympnet-cdss", index: "03", category: "Healthcare · Web & Mobile · AI", title: "Sympnet-CDSS",
     org: "TEK-UP University", period: "January — May 2026",
     description: "A web and mobile telemedicine and clinical decision-support platform built on a microservices architecture with a multi-agent AI copilot.",
     features: ["Web and mobile telemedicine applications for patients and doctors, connected to a .NET 8 microservices backend.", "Blazor clinical dashboard, real-time SignalR notifications and Whisper voice transcription.", "Multi-agent diagnostic copilot using FastAPI, Llama 3, and pgvector RAG, with prescription checks grounded in PubMed literature."],
     tags: ["Web", "Mobile", "ASP.NET Core", "Blazor", "Python", "FastAPI", "Llama 3", "RAG", "pgvector"], disciplines: ["Full-Stack", "Mobile", "AI", "Data"], github: "https://github.com/orgs/Sympnet-CDSS/repositories", icon: "heart",
   },
   {
-    slug: "erp-rh", index: "03", category: "HR · ERP & Generative AI", title: "ERP_RH",
+    slug: "erp-rh", index: "04", category: "HR · ERP & Generative AI", title: "ERP_RH",
     org: "TEK-UP University", period: "September — December 2025",
     description: "A full-stack HR ERP featuring access control, HR analytics, and AI-assisted job offer content generation.",
     features: ["Role-based access control with JWT and OAuth2 authentication.", "AI-powered job offer generation using the OpenAI API and automated LinkedIn publishing.", "KPI dashboard, automated testing and security scanning, with Docker/GitLab CI/CD deployment."],

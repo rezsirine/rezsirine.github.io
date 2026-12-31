@@ -4,6 +4,16 @@ const node = (code: string, title: string, stack: string, detail: string, exchan
   ({ code, title, stack, detail, exchange });
 
 export const applicationArchitectures: Record<string, ArchitectureConfig> = {
+  "dar-plus": {
+    name: "Dar Plus", action: "Manage a service booking", actors: "Client · Professional",
+    flow: "Flutter interface → Services → Firebase",
+    modules: [
+      node("01", "Mobile application", "Flutter · Dart", "Clients browse services and bookings. Professionals review requests and manage their workspace.", "The interface passes user actions to the application services."),
+      node("02", "Professional workflows", "Provider · Booking services", "Coordinates professional requests, booking status, conversations and location sharing.", "Changes are reflected in the relevant client and professional views."),
+      node("03", "Data and events", "Cloud Firestore · Cloud Functions", "Stores application records and supports updates and notification workflows.", "Firestore streams deliver changes to the screens subscribed to the relevant records."),
+      node("04", "AI assistant", "Firebase AI Logic · Gemini", "Supports conversational service discovery using available professional information.", "The assistant uses application context to present relevant service suggestions."),
+    ],
+  },
   "smartfactory-twin": {
     name: "SmartFactory Twin", action: "Monitor equipment", actors: "Maintenance team · Sensor streams",
     flow: "Monitoring → API → Data & models",
