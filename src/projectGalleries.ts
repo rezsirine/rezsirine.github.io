@@ -5,7 +5,6 @@ export const projectGalleries: Record<string, GalleryImage[]> = {
     { file: "darplus-admin-dashboard.webp", caption: "Dar Plus · Admin dashboard", description: "The dashboard summarizes clients, professionals, interventions and platform activity." },
     { file: "darplus-mobile.webp", caption: "Dar Plus · Mobile onboarding", description: "An onboarding preview of the Dar Plus mobile application." },
     { file: "darplus-admin-login.webp", caption: "Dar Plus · Admin login", description: "The administrator sign-in opens the Dar Plus management console." },
-    { file: "darplus-mobile-login.webp", caption: "Dar Plus · Login on a narrow screen", description: "The responsive sign-in layout viewed at mobile width." },
   ],
   "erp-rh": [
     { file: "erp-rh-login.webp", caption: "ERP RH · Login", description: "The login page provides access to the personal workspace." },

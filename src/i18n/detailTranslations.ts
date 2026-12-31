@@ -227,10 +227,8 @@ Developed the professional workspace and booking-request workflows in a shared F
 Worked on real-time conversations, location sharing and notifications for clients and professionals.|Travail sur les conversations en temps réel, le partage de localisation et les notifications.
 Integrated the mobile experience with Firestore data and contributed to testing and iterative delivery alongside the client-side modules.|Intégration des données Firestore dans l’application mobile et contribution aux tests et livraisons avec les modules client.
 Dar Plus · Admin login|Dar Plus · Connexion administrateur
-Dar Plus · Login on a narrow screen|Dar Plus · Connexion sur écran mobile
 Dar Plus · Admin dashboard|Dar Plus · Tableau de bord administrateur
 The administrator sign-in opens the Dar Plus management console.|La connexion administrateur donne accès à la console de gestion Dar Plus.
-The responsive sign-in layout viewed at mobile width.|La page de connexion adaptée à la largeur d’un écran mobile.
 The dashboard summarizes clients, professionals, interventions and platform activity.|Le tableau de bord synthétise les clients, les professionnels, les interventions et l’activité de la plateforme.
 Dar Plus · Mobile onboarding|Dar Plus · Accueil mobile
 An onboarding preview of the Dar Plus mobile application.|Aperçu de l’accueil de l’application mobile Dar Plus.
