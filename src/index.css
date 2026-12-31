@@ -622,3 +622,18 @@ footer p, .back-top { color: var(--quiet); font-size: 9px; }
   .learning-gallery .case-gallery-grid { grid-template-columns: 1fr; }
   .case-gallery-grid img { height: 260px; }
 }
+
+.language-toggle { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--border, #394150); border-radius: 999px; padding: 3px; flex-shrink: 0; }
+.language-toggle button { border: 0; border-radius: 999px; padding: 5px 8px; background: transparent; color: inherit; cursor: pointer; font: inherit; font-size: 11px; font-weight: 700; }
+.language-toggle button[aria-pressed="true"] { background: #ad9cff; color: #171326; }
+@media (max-width: 700px) {
+  .topbar { gap: 8px; }
+  .topbar .theme-toggle { margin-left: 0; padding: 7px 9px; }
+  .topbar .language-toggle { margin-left: auto; }
+  .language-toggle button { padding: 5px 6px; }
+}
+@media (max-width: 390px) {
+  .topbar { padding-inline: 12px; }
+  .topbar .theme-toggle small { display: none; }
+  .topbar .brand { gap: 6px; }
+}

@@ -15,9 +15,11 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
+    "jsxImportSource": "@/i18n",
     "types": ["node"],
     "strict": true,
     "noFallthroughCasesInSwitch": true
   },
   "include": ["src", "vite.config.ts"]
 }
+

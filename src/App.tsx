@@ -1,3 +1,4 @@
+import { getLanguage, setLanguage, type Language } from "./i18n/language";
 import { FormEvent, PointerEvent as ReactPointerEvent, ReactNode, useEffect, useState } from "react";
 import { profile, projects, experienceProjects, skillGroups, education, languages, certifications, strengths, type Project } from "./data";
 import { projectDetails } from "./projectDetails";
@@ -396,6 +397,7 @@ function ExperienceCards() {
 }
 
 export default function App() {
+  const [language, updateLanguage] = useState<Language>(getLanguage);
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">(() => (localStorage.getItem("sirine-theme") as "dark" | "light") || "dark");
   const [viewCount, setViewCount] = useState<number | null>(null);
@@ -443,6 +445,10 @@ export default function App() {
       requestAnimationFrame(() => document.getElementById(anchorId)?.scrollIntoView({ behavior: "smooth" }));
     }
   }, [activeProjectSlug]);
+
+  useEffect(() => {
+    setLanguage(language);
+  }, [language]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -566,6 +572,9 @@ export default function App() {
           ))}
           <a className="nav-cta" href={activeProject ? "#project-contact" : "#contact"} onClick={() => setMenuOpen(false)}>{activeProject ? "Discuss this project" : "Contact me"} <Icon name="arrow" /></a>
         </nav>
+        <div className="language-toggle" role="group" aria-label="Language">
+          {(["fr", "en"] as const).map((option) => <button key={option} type="button" aria-pressed={language === option} onClick={() => { setLanguage(option); updateLanguage(option); }}>{option.toUpperCase()}</button>)}
+        </div>
         <button className="theme-toggle" type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
           <span aria-hidden="true">{theme === "dark" ? "☼" : "☾"}</span><small>{theme === "dark" ? "Light" : "Dark"}</small>
         </button>
