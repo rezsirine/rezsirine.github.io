@@ -197,4 +197,11 @@ Software Engineering Student|Étudiante en génie logiciel
 Smart Systems Master's Graduate|Diplômée d’un master en systèmes intelligents
 CV also available|CV également disponible
 in French|en français
-Email|E-mail`;
+Email|E-mail
+ERP RH · Login|ERP RH · Connexion
+ERP RH · Registration|ERP RH · Inscription
+Password reset|Réinitialisation du mot de passe
+The login page provides access to the personal workspace.|La page de connexion donne accès à l’espace personnel.
+The registration form introduces account creation.|Le formulaire permet de créer un compte.
+The password reset page accepts an email address to request reset instructions.|La page de réinitialisation permet de demander les instructions par e-mail.
+`;
