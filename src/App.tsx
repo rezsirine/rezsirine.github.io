@@ -582,7 +582,7 @@ export default function App() {
           <a className="nav-cta" href={activeProject ? "#project-contact" : "#contact"} onClick={() => setMenuOpen(false)}>{activeProject ? "Discuss this project" : "Contact me"} <Icon name="arrow" /></a>
         </nav>
         <div className="language-toggle" role="group" aria-label="Language">
-          {(["fr", "en"] as const).map((option) => <button key={option} type="button" aria-pressed={language === option} onClick={() => { setLanguage(option); updateLanguage(option); }}>{option.toUpperCase()}</button>)}
+          {(["fr", "en"] as const).map((option) => <button key={option} type="button" lang={option} aria-pressed={language === option} onClick={() => { setLanguage(option); updateLanguage(option); }}>{option.toUpperCase()}</button>)}
         </div>
         <button className="theme-toggle" type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
           <span aria-hidden="true">{theme === "dark" ? "☼" : "☾"}</span><small>{theme === "dark" ? "Light" : "Dark"}</small>

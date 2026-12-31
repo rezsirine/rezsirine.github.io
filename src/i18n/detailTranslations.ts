@@ -212,4 +212,12 @@ The role management workspace lists roles using fictional demonstration data.|L�
 
 ERP RH · Employee dashboard · Profile (demo)|ERP RH · Tableau de bord employé · Profil (démo)
 The employee profile view brings together personal information, employment details and training records using fictional data.|La vue profil réunit les informations personnelles, les détails professionnels et les formations avec des données fictives.
+
+Reload image|Recharger l’image
+Hi Sirine, ...|Bonjour Sirine, ...
+Sirine Rezgui profile|Profil de Sirine Rezgui
+you@company.com|vous@entreprise.com
+focus:|spécialité :
+seeking:|recherche :
+stack:|technologies :
 `;
