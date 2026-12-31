@@ -3,8 +3,8 @@ type GalleryImage = { file: string; caption: string; description?: string };
 export const projectGalleries: Record<string, GalleryImage[]> = {
   "erp-rh": [
     { file: "erp-rh-login.webp", caption: "ERP RH · Login", description: "The login page provides access to the personal workspace." },
-    { file: "erp-rh-signup.webp", caption: "ERP RH · Registration", description: "The registration form introduces account creation." },
-    { file: "erp-rh-forgot-password.webp", caption: "Password reset", description: "The password reset page accepts an email address to request reset instructions." },
+    { file: "erp-rh-employees.webp", caption: "ERP RH · Employee management (demo)", description: "The employee workspace displays records, status and available actions using fictional data." },
+    { file: "erp-rh-roles.webp", caption: "ERP RH · Role management (demo)", description: "The role management workspace lists roles using fictional demonstration data." },
   ],
   "e-learning-app": [
     { file: "elearning-home.webp", caption: "R Education · Home page", description: "The landing page introduces the platform and provides access to learning levels, instructors and account pages." },
