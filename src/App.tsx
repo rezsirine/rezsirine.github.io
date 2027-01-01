@@ -178,7 +178,7 @@ function ProjectDetail({ project, status, onSubmit, isExperience = false }: { pr
         )}
       </header>
 
-      {(project.slug === "erp-rh" || project.slug === "dar-plus") && gallerySection}
+      {project.slug === "dar-plus" && gallerySection}
 
           {project.slug === "scribe" && <div className="scribe-architecture">
             <div className="scribe-flow-header"><span className="eyebrow"><span>//</span> Interactive architecture</span><strong>Execution → Explanation → Evaluation</strong></div>
@@ -202,7 +202,7 @@ function ProjectDetail({ project, status, onSubmit, isExperience = false }: { pr
         {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer"><Icon name="external" /> Live demo</a>}
       </div>}
 
-      {project.slug !== "erp-rh" && project.slug !== "dar-plus" && gallerySection}
+      {project.slug !== "dar-plus" && gallerySection}
       {!projectGalleries[project.slug] && project.visual && <figure className="case-project-figure">
         <img src={project.visual.src} alt={project.visual.alt} loading="lazy" decoding="async" />
         <figcaption>{project.visual.label} · from the public project repository</figcaption>
@@ -274,8 +274,6 @@ function ProjectDetail({ project, status, onSubmit, isExperience = false }: { pr
 }
 
 function ProjectCard({ project, experience = false }: { project: Project; experience?: boolean }) {
-  const [erpView, setErpView] = useState(1);
-  const erpGallery = project.slug === "erp-rh" ? projectGalleries["erp-rh"] : null;
   function moveCard(event: ReactPointerEvent<HTMLElement>) {
     if (event.pointerType !== "mouse") return;
     const bounds = event.currentTarget.getBoundingClientRect();
@@ -298,7 +296,7 @@ function ProjectCard({ project, experience = false }: { project: Project; experi
           <img className="project-preview-image" src={scribeCover} alt="SCRIBE causal influence graph between agents" loading="eager" decoding="async" />
           <span className="project-preview-label">Causal influence graph</span>
         </> : projectGalleries[project.slug] ? <>
-            <ProjectImage key={erpGallery ? erpView : undefined} className="project-preview-image" file={erpGallery ? erpGallery[erpView].file : project.slug === "sympnet-cdss" ? "sympnet-blog-cover.webp" : projectGalleries[project.slug][0].file} alt={`${project.title} · ${erpGallery ? erpGallery[erpView].caption : project.slug === "sympnet-cdss" ? "Web health resources" : projectGalleries[project.slug][0].caption}`} />
+            <ProjectImage className="project-preview-image" file={project.slug === "sympnet-cdss" ? "sympnet-blog-cover.webp" : projectGalleries[project.slug][0].file} alt={project.title + " · " + (project.slug === "sympnet-cdss" ? "Web health resources" : projectGalleries[project.slug][0].caption)} />
           <span className="project-preview-label">Project gallery</span>
         </> : project.visual ? <>
           <img className="project-preview-image" src={project.visual.src} alt={project.visual.alt} loading="lazy" decoding="async" />
@@ -310,9 +308,6 @@ function ProjectCard({ project, experience = false }: { project: Project; experi
         <span className="project-period">{project.period}</span>
       </div>
       <div className="project-info">
-        {erpGallery && <div className="erp-view-picker" role="group" aria-label="Project gallery">
-          {erpGallery.map((image, index) => <button key={image.file} type="button" aria-pressed={erpView === index} onClick={() => setErpView(index)}>{image.caption}</button>)}
-        </div>}
         <span className="project-category">{project.category} · {project.org}</span>
         <h3>{project.title}</h3>
         <p>{project.description}</p>

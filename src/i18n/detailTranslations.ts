@@ -198,19 +198,14 @@ Smart Systems Master's Graduate|Diplômée d’un master en systèmes intelligen
 CV also available|CV également disponible
 in French|en français
 Email|E-mail
-ERP RH · Login|ERP RH · Connexion
-ERP RH · Registration|ERP RH · Inscription
 Password reset|Réinitialisation du mot de passe
 The login page provides access to the personal workspace.|La page de connexion donne accès à l’espace personnel.
 The registration form introduces account creation.|Le formulaire permet de créer un compte.
 The password reset page accepts an email address to request reset instructions.|La page de réinitialisation permet de demander les instructions par e-mail.
 
-ERP RH · Employee management (demo)|ERP RH · Gestion des employés (démo)
-ERP RH · Role management (demo)|ERP RH · Gestion des rôles (démo)
 The employee workspace displays records, status and available actions using fictional data.|L’espace employés affiche les dossiers, statuts et actions avec des données fictives.
 The role management workspace lists roles using fictional demonstration data.|L’espace de gestion affiche les rôles avec des données de démonstration fictives.
 
-ERP RH · Employee dashboard · Profile (demo)|ERP RH · Tableau de bord employé · Profil (démo)
 The employee profile view brings together personal information, employment details and training records using fictional data.|La vue profil réunit les informations personnelles, les détails professionnels et les formations avec des données fictives.
 
 Reload image|Recharger l’image

@@ -53,13 +53,7 @@ export const projects: Project[] = [
     features: ["Web and mobile telemedicine applications for patients and doctors, connected to a .NET 8 microservices backend.", "Blazor clinical dashboard, real-time SignalR notifications and Whisper voice transcription.", "Multi-agent diagnostic copilot using FastAPI, Llama 3, and pgvector RAG, with prescription checks grounded in PubMed literature."],
     tags: ["Web", "Mobile", "ASP.NET Core", "Blazor", "Python", "FastAPI", "Llama 3", "RAG", "pgvector"], disciplines: ["Full-Stack", "Mobile", "AI", "Data"], github: "https://github.com/orgs/Sympnet-CDSS/repositories", icon: "heart",
   },
-  {
-    slug: "erp-rh", index: "04", category: "HR · ERP & Generative AI", title: "ERP_RH",
-    org: "TEK-UP University", period: "September — December 2025",
-    description: "A full-stack HR ERP featuring access control, HR analytics, and AI-assisted job offer content generation.",
-    features: ["Role-based access control with JWT and OAuth2 authentication.", "AI-powered job offer generation using the OpenAI API and automated LinkedIn publishing.", "KPI dashboard, automated testing and security scanning, with Docker/GitLab CI/CD deployment."],
-    tags: ["Spring Boot", "Angular", "MongoDB", "OpenAI API", "Docker", "GitLab CI/CD"], disciplines: ["Full-Stack", "AI", "Data"], github: "https://github.com/rezsirine/ERP_RH", icon: "users",
-  },
+
 ];
 
 export type SkillLevel = "Comfortable" | "Applied" | "Learning";

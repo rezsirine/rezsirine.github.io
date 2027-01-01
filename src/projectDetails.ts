@@ -60,22 +60,6 @@ export const projectDetails: Record<string, ProjectDetailContent> = {
       { title: "Keep clinicians responsible", description: "The system presents suggestions and explanations to support a doctor's assessment; it is not described as an autonomous diagnostic authority." },
     ],
   },
-  "erp-rh": {
-    objective: "Bring core human-resources workflows, recruitment content, and KPI reporting into one role-aware application.",
-    impact: "The platform combines HR management with AI-assisted job-offer writing and LinkedIn publishing, while its CI pipeline includes automated quality and security checks.",
-    tags: ["Human resources", "ERP", "Recruitment", "Analytics", "DevOps"],
-    architecture: [
-      { title: "Frontend", items: ["Angular application", "HR dashboards and role-specific screens", "Interactive KPI analytics"] },
-      { title: "Backend", items: ["Spring Boot REST API", "Role-based access control with JWT and OAuth2", "Full CRUD workflows"] },
-      { title: "Data and integrations", items: ["MongoDB persistence", "OpenAI API for job-offer assistance", "LinkedIn integration for recruitment post publishing"] },
-      { title: "Quality and delivery", items: ["Unit and integration tests", "SonarQube analysis and Trivy security scanning", "Docker containerization and GitLab CI/CD deployment"] },
-    ],
-    decisions: [
-      { title: "Role-based workflows", description: "Authentication and authorization are built into the application so HR capabilities can be exposed according to user roles." },
-      { title: "Support recruitment content", description: "The AI-assisted job offer flow connects generated content to LinkedIn publishing, reducing repetitive employer-branding work." },
-      { title: "Include quality in delivery", description: "The delivery pipeline combines application tests, static analysis, containerization, and vulnerability scanning." },
-    ],
-  },
   scribe: {
     architectureFlow: ["Timestamped JSON trace", "Multi-agent execution", "Sequential counterfactual simulation", "Dynamic causal knowledge graph", "Evaluation against baselines"],
     objective: "Explain how interactions between language-model agents influence a collective answer, beyond a plain text summary of the final output.",

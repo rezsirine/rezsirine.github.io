@@ -34,16 +34,6 @@ export const applicationArchitectures: Record<string, ArchitectureConfig> = {
       node("04", "AI assistance", "FastAPI · Llama 3 · Whisper", "Processes symptom text or voice and produces hypotheses with explanations for clinician review.", "The AI service returns structured suggestions and references to the clinical workflow."),
     ],
   },
-  "erp-rh": {
-    name: "ERP_RH", action: "Manage recruitment", actors: "HR team · Managers",
-    flow: "HR interface → API → Data & integrations",
-    modules: [
-      node("01", "HR workspace", "Angular", "Presents employee, recruitment and KPI views for HR teams.", "The interface requests records and reporting data from the application API."),
-      node("02", "HR services", "Spring Boot · REST", "Coordinates HR records, recruitment workflows and reporting operations.", "The API reads and writes business records and invokes external integrations."),
-      node("03", "Business data", "MongoDB", "Stores employee, recruitment and other HR records used by the application.", "The backend retrieves records for forms, lists and KPI views."),
-      node("04", "Recruitment integrations", "OpenAI · LinkedIn", "Assists with drafting job offers and supports publishing recruitment content.", "The backend sends the required content to the relevant service and returns the result."),
-    ],
-  },
   "hr-trainer": {
     name: "HR Training", action: "Open learning material", actors: "Learner · Instructor",
     flow: "Learning interface → Backend → Data & AI",

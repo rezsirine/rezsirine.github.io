@@ -6,11 +6,6 @@ export const projectGalleries: Record<string, GalleryImage[]> = {
     { file: "darplus-mobile.webp", caption: "Dar Plus · Mobile onboarding", description: "An onboarding preview of the Dar Plus mobile application." },
     { file: "darplus-admin-login.webp", caption: "Dar Plus · Admin login", description: "The administrator sign-in opens the Dar Plus management console." },
   ],
-  "erp-rh": [
-    { file: "erp-rh-login.webp", caption: "ERP RH · Login", description: "The login page provides access to the personal workspace." },
-    { file: "erp-rh-employees.webp", caption: "ERP RH · Employee management (demo)", description: "The employee workspace displays records, status and available actions using fictional data." },
-    { file: "erp-rh-employee-dashboard.webp", caption: "ERP RH · Employee dashboard · Profile (demo)", description: "The employee profile view brings together personal information, employment details and training records using fictional data." },
-  ],
   "e-learning-app": [
     { file: "elearning-home.webp", caption: "R Education · Home page", description: "The landing page introduces the platform and provides access to learning levels, instructors and account pages." },
     { file: "elearning-login.webp", caption: "R Education · Login interface", description: "The login form lets learners and instructors enter their account details." },

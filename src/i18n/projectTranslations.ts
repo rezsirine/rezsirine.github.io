@@ -8,10 +8,6 @@ A web and mobile telemedicine and clinical decision-support platform built on a 
 Web and mobile telemedicine applications for patients and doctors, connected to a .NET 8 microservices backend.|Applications web et mobiles pour patients et médecins, reliées à un backend de microservices .NET 8.
 Blazor clinical dashboard, real-time SignalR notifications and Whisper voice transcription.|Tableau de bord clinique Blazor, notifications en temps réel avec SignalR et transcription vocale Whisper.
 Multi-agent diagnostic copilot using FastAPI, Llama 3, and pgvector RAG, with prescription checks grounded in PubMed literature.|Copilote diagnostique multi-agents avec FastAPI, Llama 3 et RAG pgvector, avec vérification des prescriptions à partir de publications PubMed.
-A full-stack HR ERP featuring access control, HR analytics, and AI-assisted job offer content generation.|ERP RH full-stack avec contrôle d’accès, analyse RH et génération d’offres d’emploi assistée par IA.
-Role-based access control with JWT and OAuth2 authentication.|Contrôle d’accès par rôle et authentification JWT et OAuth2.
-AI-powered job offer generation using the OpenAI API and automated LinkedIn publishing.|Génération d’offres d’emploi via l’API OpenAI et publication automatisée sur LinkedIn.
-KPI dashboard, automated testing and security scanning, with Docker/GitLab CI/CD deployment.|Tableau de bord KPI, tests automatisés et contrôles de sécurité, avec déploiement Docker/GitLab CI/CD.
 A causal explainability framework for understanding how multi-agent language models reach collective decisions.|Cadre d’explicabilité causale pour comprendre comment les agents de langage prennent des décisions collectives.
 Counterfactual simulations to test how an agent's contribution changes a group decision.|Simulations contrefactuelles pour mesurer l’effet de la contribution d’un agent sur une décision collective.
 Dynamic causal influence graphs that trace interactions between agents.|Graphes dynamiques d’influence causale retraçant les interactions entre agents.
